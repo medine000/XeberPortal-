@@ -1,0 +1,16 @@
+﻿@model WebApplication9.Models.News
+
+<div style="width:80%; margin:30px auto;">
+    <h1>@Model.Title</h1>
+
+    <p style="color:gray;">
+        @Model.PublishDate.ToString("dd.MM.yyyy") | @Model.Category
+    </p>
+
+    <img src="@Model.ImageUrl"
+         style="width:100%; max-height:500px; object-fit:cover;" />
+
+    <p style="margin-top:20px; font-size:18px; line-height:1.8;">
+        @Model.Content
+    </p>
+</div>

@@ -1,0 +1,211 @@
+﻿@model List<WebApplication9.Models.News>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Xəbər Portalı</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 95%;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* TOPBAR */
+        .topbar {
+            background-color: #e60000;
+            color: white;
+            padding: 10px 0;
+        }
+
+            .topbar a {
+                color: white;
+                margin-right: 15px;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+                .topbar a:hover {
+                    text-decoration: underline;
+                }
+
+        /* NAVBAR */
+        .navbar {
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+        }
+
+        .logo a {
+            font-size: 24px;
+            font-weight: bold;
+            color: black;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            margin-right: 15px;
+            text-decoration: none;
+            color: black;
+            font-weight: 500;
+        }
+
+            .nav-links a:hover {
+                color: red;
+            }
+
+        /* BREAKING */
+        .breaking {
+            background: #f5f5f5;
+            padding: 10px 0;
+        }
+
+            .breaking .label {
+                color: red;
+                font-weight: bold;
+                margin-right: 10px;
+            }
+
+            .breaking a {
+                margin-right: 15px;
+                color: black;
+                text-decoration: none;
+            }
+
+        /* NEWS */
+        .news-container {
+            width: 95%;
+            margin: 20px auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .news-card {
+            width: 300px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            transition: 0.3s;
+        }
+
+            .news-card:hover {
+                transform: scale(1.03);
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            }
+
+            .news-card img {
+                width: 100%;
+                height: 180px;
+                object-fit: cover;
+            }
+
+            .news-card h3 a {
+                text-decoration: none;
+                color: black;
+            }
+
+                .news-card h3 a:hover {
+                    color: red;
+                }
+
+            .news-card p {
+                color: gray;
+            }
+    </style>
+</head>
+
+<body>
+    
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="container">
+            <div>
+                <a href="/Home/Index?sort=latest">Son xəbərlər</a>
+                <a href="/Home/Gallery">Foto və Video</a>
+                <a href="/Home/Contact">Əlaqə</a>
+            </div>
+            <div>
+                <a href="#">AZ</a>
+                <a href="#">EN</a>
+                <a href="#">RU</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="/Home/Index">modern.az</a>
+            </div>
+
+            <div class="nav-links">
+                <a href="/Home/Create">+ Xəbər əlavə et</a>
+                <a href="/Home/Index">Ana səhifə</a>
+                <a href="/Home/Index?category=İqtisadiyyat">İqtisadiyyat</a>
+                <a href="/Home/Index?category=Təhsil">Təhsil</a>
+                <a href="/Home/Index?category=Dünya">Dünya</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- BREAKING -->
+    <div class="breaking">
+        <div class="container">
+            <span class="label">Son dəqiqə</span>
+
+            @foreach (var item in Model.Take(3))
+            {
+                <a href="/Home/Details/@item.Id">
+                    @item.Title
+                </a>
+            }
+        </div>
+    </div>
+
+    <!-- NEWS LIST -->
+    <div class="news-container">
+
+        @foreach (var item in Model)
+        {
+            <div class="news-card">
+
+                <a href="@item.ExternalUrl" target="_blank">
+                    <img src="@(string.IsNullOrEmpty(item.ImageUrl)
+                                          ? "https://via.placeholder.com/300x180"
+                                          : item.ImageUrl)" />
+                </a>
+
+                <h3>
+                    <a href="/Home/Details/@item.Id">
+                        @item.Title
+                    </a>
+                </h3>
+
+                <p>
+                    @item.Summary
+                </p>
+
+                <br />
+                <a href="/Home/Delete/@item.Id"
+                   onclick="return confirm('Bu xəbəri silmək istəyirsiniz?')"
+                   style="color:red; font-weight:bold;">
+                    Sil
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</body>
+</html>
